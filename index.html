@@ -1243,6 +1243,9 @@ section {
         Interested in working with DevNova?
         Stay tuned for future updates.
     </p>
+  <button class="btn" onclick="shareWebsite()">
+    Share Website
+  </button>
 </section>
 
 </main>
@@ -1455,6 +1458,18 @@ if ("IntersectionObserver" in window &&
         card.classList.add("reveal-ready");
         cardObserver.observe(card);
     });
+  }
+  function shareWebsite() {
+    if (navigator.share) {
+        navigator.share({
+            title: "DevNova",
+            text: "Jom lawati website DevNova!",
+            url: window.location.href
+        }).catch(() => {});
+    } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert("Link website disalin!");
+    }
   }
   
 </script>
