@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DevNova</title>
+
+<style>
+
+/* =====================================
+   DEVNOVA - COMPLETE STYLESHEET
+   DARK + LIGHT MODE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+/* =====================================
+   HEADER & LOGO
+===================================== */
+
+header {
+    background: rgba(17, 24, 39, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(96, 165, 250, 0.3);
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.logo-icon {
+    font-size: 32px;
+    color: #60a5fa;
+    text-shadow: 0 0 10px #60a5fa, 0 0 20px #9333ea;
+    animation: glow 2s infinite alternate;
+}
+
+.logo-text {
+    font-size: 28px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #60a5fa, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes glow {
+    from {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+    to {
+        filter: brightness(1.5);
+        transform: scale(1.1);
+    }
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: #c084fc;
+    background: rgba(147, 51, 234, 0.15);
+    box-shadow: 0 0 12px rgba(147, 51, 234, 0.4);
+}
+
+nav a:active {
+    transform: scale(0.95);
+}
+
+nav a.active {
+    color: white;
+    background: linear-gradient(
+        110deg,
+        rgba(37, 99, 235, 0.35),
+        rgba(147, 51, 234, 0.35)
+    );
+    border: 1px solid #60a5fa;
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.4);
+}
+
+/* =====================================
+   HAMBURGER MENU
+===================================== */
+
+.menu-toggle {
+    display: none;
+    width: 48px;
+    height: 44px;
+    position: relative;
+    background: #172554;
+    color: #93c5fd;
+    border: 1px solid #60a5fa;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    position: absolute;
+    left: 10px;
+    width: 26px;
+    height: 3px;
+    background: #93c5fd;
+    border-radius: 5px;
+    box-shadow: 0 0 8px #60a5fa;
+    transition: 0.3s ease;
+}
+
+.menu-toggle span:nth-child(1) {
+    top: 11px;
+}
+
+.menu-toggle span:nth-child(2) {
+    top: 19px;
+}
+
+.menu-toggle span:nth-child(3) {
+    top: 27px;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    top: 19px;
+    transform: rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    top: 19px;
+    transform: rotate(-45deg);
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: linear-gradient(
+        135deg,
+        #0b1120,
+        #172554,
+        #4c1d95,
+        #1e3a8a,
+        #0b1120
+    );
+
+    background-size: 400% 400%;
+    animation: moveBackground 12s ease infinite;
+}
+
+@keyframes moveBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hero h1 {
+    font-size: clamp(36px, 8vw, 65px);
+    margin-bottom: 20px;
+    animation: fadeUp 1s ease;
+}
+
+.hero span {
+    color: #60a5fa;
+}
+
+.hero p {
+    color: #cbd5e1;
+    max-width: 550px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    animation: fadeUp 1.5s ease;
+}
+
+/* HERO STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(2px 2px at 15% 20%, white, transparent),
+        radial-gradient(2px 2px at 40% 65%, #93c5fd, transparent),
+        radial-gradient(3px 3px at 70% 30%, #c084fc, transparent),
+        radial-gradient(2px 2px at 85% 80%, white, transparent);
+
+    background-size: 200px 200px;
+    animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #2563eb, #9333ea);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero .btn {
+    animation: fadeUp 2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px #6366f180;
+}
+
+/* =====================================
+   GENERAL SECTIONS
+===================================== */
+
+section {
+    padding: 60px 6%;
+    scroll-margin-top: 110px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #93c5fd;
+}
+
+/* =====================================
+   SERVICES
+===================================== */
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+.card {
+    background: #151e30;
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #334155;
+    transition: 0.3s;
+    animation: fadeUp 1s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #60a5fa;
+    box-shadow: 0 8px 25px #2563eb30;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* =====================================
+   FAQ
+===================================== */
+
+.faq {
+    padding: 90px 8%;
+    background: linear-gradient(
+        135deg,
+        #080d1c,
+        #10152b,
+        #0b1020
+    );
+}
+
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.faq h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #60a5fa;
+}
+
+.faq-subtitle {
+    text-align: center;
+    color: #aab4cc;
+    margin-bottom: 40px;
+}
+
+.faq-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+    opacity: 0;
+    transform: translateY(25px);
+    animation: faqReveal 0.7s ease forwards;
+}
+
+.faq-item:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.faq-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.faq-item:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+@keyframes faqReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.faq-item:hover {
+    border-color: #60a5fa;
+    box-shadow: 0 0 18px rgba(96, 165, 250, 0.15);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.faq-question span {
+    font-size: 1.5rem;
+    color: #60a5fa;
+    transition: transform 0.3s ease;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.faq-answer p {
+    color: #b8c2d9;
+    line-height: 1.7;
+    padding: 0 20px 20px;
+}
+
+.faq-item.open .faq-question span {
+    transform: rotate(45deg);
+    color: #c084fc;
+}
+
+/* =====================================
+   CONTACT
+===================================== */
+
+.contact {
+    text-align: center;
+    background: #111827;
+}
+
+.contact p {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #94a3b8;
+    background: #080d18;
+    font-size: 14px;
+}
+
+/* =====================================
+   BACK TO TOP
+===================================== */
+
+#backToTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    border: 1px solid rgba(96, 165, 250, 0.6);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #9333ea);
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+
+    box-shadow:
+        0 0 12px rgba(96, 165, 250, 0.5),
+        0 0 25px rgba(147, 51, 234, 0.3);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.35s ease;
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    transform: translateY(-5px);
+}
+
+/* =====================================
+   SCROLL PROGRESS
+===================================== */
+
+#scrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #3b82f6,
+        #8b5cf6,
+        #c084fc
+    );
+
+    box-shadow: 0 0 10px #3b82f6, 0 0 20px #8b5cf6;
+    z-index: 10000;
+    transition: width 0.1s linear;
+}
+
+/* =====================================
+   THEME TOGGLE
+===================================== */
+
+#themeToggle {
+    padding: 10px 16px;
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    border-radius: 12px;
+    background: rgba(96, 165, 250, 0.1);
+    color: #93c5fd;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#themeToggle:hover {
+    background: linear-gradient(
+        110deg,
+        rgba(37, 99, 235, 0.3),
+        rgba(147, 51, 234, 0.3)
+    );
+    border-color: #60a5fa;
+    box-shadow: 0 0 12px rgba(96, 165, 250, 0.3);
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   PREMIUM LIGHT MODE
+===================================== */
+
+body.light-mode {
+    background: #f8fafc !important;
+    color: #1e293b;
+}
+
+/* LIGHT HEADER */
+
+body.light-mode header {
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid #dbeafe;
+    box-shadow: 0 4px 20px rgba(30, 64, 175, 0.08);
+}
+
+body.light-mode .logo-icon {
+    color: #2563eb;
+}
+
+body.light-mode nav a {
+    color: #334155;
+}
+
+body.light-mode nav a:hover,
+body.light-mode nav a.active {
+    color: #1d4ed8;
+    background: rgba(96, 165, 250, 0.12);
+    border-color: #93c5fd;
+}
+
+/* LIGHT HERO */
+
+body.light-mode .hero {
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #dbeafe,
+        #f5f3ff
+    );
+}
+
+body.light-mode .hero h1 {
+    color: #172554;
+}
+
+body.light-mode .hero span {
+    color: #2563eb;
+}
+
+body.light-mode .hero p {
+    color: #475569;
+}
+
+body.light-mode .stars {
+    opacity: 0.2;
+}
+
+/* LIGHT SERVICES */
+
+body.light-mode #services {
+    background: linear-gradient(
+        135deg,
+        #f8fafc,
+        #eff6ff,
+        #f5f3ff
+    );
+}
+
+body.light-mode .card {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #eff6ff
+    );
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 8px 25px rgba(30, 64, 175, 0.08);
+    color: #1e293b;
+}
+
+body.light-mode .card h3 {
+    color: #1e3a8a;
+}
+
+body.light-mode .card p {
+    color: #64748b;
+}
+
+body.light-mode .card:hover {
+    border-color: #60a5fa;
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.16);
+}
+
+/* LIGHT FAQ */
+
+body.light-mode .faq {
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #f5f3ff,
+        #ffffff
+    );
+}
+
+body.light-mode .faq h2 {
+    color: #1e3a8a;
+}
+
+body.light-mode .faq-subtitle {
+    color: #64748b;
+}
+
+body.light-mode .faq-item {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #bfdbfe;
+    box-shadow: 0 5px 18px rgba(30, 64, 175, 0.05);
+}
+
+body.light-mode .faq-question {
+    color: #1e293b;
+}
+
+body.light-mode .faq-question span {
+    color: #2563eb;
+}
+
+body.light-mode .faq-answer p {
+    color: #475569;
+}
+
+/* LIGHT CONTACT */
+
+body.light-mode .contact {
+    background: linear-gradient(
+        135deg,
+        #dbeafe,
+        #e0e7ff,
+        #f5f3ff
+    );
+}
+
+body.light-mode .contact h2 {
+    color: #172554;
+}
+
+body.light-mode .contact p {
+    color: #475569;
+}
+
+/* LIGHT FOOTER */
+
+body.light-mode footer {
+    background: #e2e8f0;
+    color: #475569;
+    border-top: 1px solid #cbd5e1;
+}
+
+/* LIGHT THEME BUTTON */
+
+body.light-mode #themeToggle {
+    background: linear-gradient(110deg, #dbeafe, #ede9fe);
+    color: #1d4ed8;
+    border-color: #93c5fd;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   RESPONSIVE - MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    #menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        background: rgba(15, 23, 42, 0.92);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(96, 165, 250, 0.25);
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+    }
+
+    #menu.show {
+        display: flex;
+        animation: menuOpen 0.3s ease;
+    }
+
+    #menu a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 14px;
+        margin: 5px 0;
+        border: 1px solid rgba(96, 165, 250, 0.25);
+        border-radius: 12px;
+        background: linear-gradient(
+            110deg,
+            rgba(37, 99, 235, 0.12),
+            rgba(147, 51, 234, 0.12)
+        );
+        color: #bfdbfe;
+        font-weight: bold;
+    }
+
+    #menu.show a {
+        animation: slideDown 0.45s ease both;
+    }
+
+    #menu.show a:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+
+    #menu.show a:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    #menu.show a:nth-child(3) {
+        animation-delay: 0.25s;
+    }
+
+    #themeToggle {
+        width: 100%;
+        margin-top: 8px;
+        padding: 13px;
+    }
+
+    .hero {
+        min-height: 65vh;
+    }
+
+    .faq {
+        padding: 65px 6%;
+    }
+
+    .faq h2 {
+        font-size: 1.6rem;
+    }
+
+    .faq-question {
+        font-size: 0.9rem;
+        padding: 17px;
+    }
+
+    #backToTop {
+        width: 45px;
+        height: 45px;
+        bottom: 18px;
+        right: 18px;
+    }
+
+    body.light-mode #menu {
+        background: rgba(248, 250, 252, 0.97);
+        border-color: #cbd5e1;
+    }
+
+    body.light-mode #menu a {
+        background: linear-gradient(110deg, #eff6ff, #f5f3ff);
+        color: #1e3a8a;
+        border-color: #bfdbfe;
+    }
+}
+
+@keyframes menuOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+  /* FIX SAIZ NAVBAR - DARK & LIGHT MODE */
+
+nav a,
+#menu a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 85px;
+    min-height: 44px;
+    padding: 12px 18px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    text-align: center;
+    border-radius: 12px;
+}
+
+/* JARAK ANTARA BUTTON */
+nav {
+    gap: 12px !important;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #menu a {
+        width: 100%;
+        min-height: 48px;
+        padding: 14px !important;
+        font-size: 16px !important;
+    }
+  }
+  /* =====================================
+   DEVNOVA PREMIUM LOADING SCREEN
+===================================== */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0b1120;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    animation: loaderAppear 0.8s ease;
+}
+
+.loader-logo {
+    font-size: 55px;
+    color: #60a5fa;
+    text-shadow: 0 0 15px #60a5fa, 0 0 30px #9333ea;
+    animation: loaderGlow 1.5s infinite alternate;
+}
+
+.loader-content h2 {
+    margin: 10px 0 20px;
+    font-size: 32px;
+    background: linear-gradient(90deg, #60a5fa, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.loader-spinner {
+    width: 42px;
+    height: 42px;
+    margin: auto;
+    border: 4px solid #334155;
+    border-top: 4px solid #60a5fa;
+    border-right: 4px solid #9333ea;
+    border-radius: 50%;
+    animation: loaderSpin 0.8s linear infinite;
+}
+
+.loader-content p {
+    margin-top: 18px;
+    color: #94a3b8;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+@keyframes loaderSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loaderGlow {
+    from {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes loaderAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+  }
+  /* =====================================
+   DEVNOVA PAGE TRANSITION
+===================================== */
+
+section {
+    animation: sectionEnter 0.7s ease both;
+}
+
+@keyframes sectionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+  /* DEVNOVA NAV CLICK ANIMATION */
+
+#menu a {
+    transition: transform 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+#menu a:active {
+    transform: scale(0.92);
+}
+
+#menu a.nav-clicked {
+    animation: navClick 0.2s ease-out;
+}
+
+@keyframes navClick {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.92);
+        box-shadow: 0 0 18px #60a5fa;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+      }
+  /* DEVNOVA - SERVICES CARD REVEAL */
+
+@media (prefers-reduced-motion: no-preference) {
+    #services .card.reveal-ready {
+        opacity: 0;
+        translate: 0 24px;
+        animation: none;
+        transition:
+            opacity 0.5s ease,
+            translate 0.5s ease;
+        transition-delay: var(--reveal-delay, 0s);
+    }
+
+    #services .card.reveal-ready.revealed {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+</style>
+</head>
+
+<body>
+  <!-- DEVNOVA LOADING SCREEN -->
+<div id="loader">
+    <div class="loader-content">
+        <div class="loader-logo">✦</div>
+        <h2>DevNova</h2>
+        <div class="loader-spinner"></div>
+        <p>Preparing your experience...</p>
+    </div>
+</div>
+  
+<div id="scrollProgress"></div>
+
+
+<header>
+    <div class="logo">
+    <span class="logo-icon">✦</span>
+    <span class="logo-text">DevNova</span>
+    </div>
+<button class="menu-toggle"
+        onclick="toggleMenu()"
+        aria-label="Buka menu"
+        aria-controls="menu"
+        aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+    <nav id="menu">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+      
+<button id="themeToggle" type="button">
+    ☀️ Light Mode
+</button>
+
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="stars" aria-hidden="true"></div>
+    <h1>Welcome to <span>DevNova</span></h1>
+
+    <p>
+        We create modern, responsive and
+        professional digital experiences.
+    </p>
+
+    <a class="btn" href="#services">
+        Explore Services
+    </a>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+
+    <div class="services">
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Website Design</h3>
+            <p>
+                Modern and attractive website
+                designs for your business.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Web Development</h3>
+            <p>
+                Responsive websites built using
+                HTML, CSS and JavaScript.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>UI Design</h3>
+            <p>
+                Clean and user-friendly
+                interface designs.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="faq" id="faq">
+    <div class="faq-container">
+        <h2>Frequently Asked Questions</h2>
+        <p class="faq-subtitle">
+            Got questions? We've got answers.
+        </p>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                What is DevNova?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>DevNova is a platform that provides modern website design and development services.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                What services do you offer?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>We offer website design, web development and UI design.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How can I contact DevNova?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>You can contact us through the Contact section on this website.</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Is DevNova suitable for beginners?
+                <span>+</span>
+            </button>
+            <div class="faq-answer">
+                <p>Yes! We aim to make modern web solutions accessible and easy to understand.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+
+    <p>
+        Interested in working with DevNova?
+        Stay tuned for future updates.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    © 2026 DevNova. All rights reserved.
+</footer>
+  
+<button id="backToTop" aria-label="Back to top">
+    &#8593;
+</button>
+
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("menu");
+    const button = document.querySelector(".menu-toggle");
+
+    const isOpen = menu.classList.toggle("show");
+
+    button.classList.toggle("active", isOpen);
+    button.setAttribute("aria-expanded", isOpen);
+    button.setAttribute(
+        "aria-label",
+        isOpen ? "Tutup menu" : "Buka menu"
+    );
+}
+  document.querySelectorAll("#menu a")
+    .forEach(function(link) {
+        link.addEventListener("click", function() {
+            const menu = document.getElementById("menu");
+            const button = document.querySelector(".menu-toggle");
+
+            menu.classList.remove("show");
+            button.classList.remove("active");
+
+            button.setAttribute("aria-expanded", "false");
+            button.setAttribute("aria-label", "Buka menu");
+        });
+    });
+  const sections = document.querySelectorAll(
+    "#home, #services, #faq, #contact"
+);
+
+const navLinks = document.querySelectorAll(
+    "#menu a"
+);
+
+const observer = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+
+                navLinks.forEach((link) => {
+                    link.classList.remove("active");
+
+                    if (
+                        link.getAttribute("href") ===
+                        "#" + entry.target.id
+                    ) {
+                        link.classList.add("active");
+                    }
+                });
+
+            }
+        });
+    },
+    {
+        threshold: 0.4
+    }
+);
+
+sections.forEach((section) => {
+    observer.observe(section);
+});
+  
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach((item) => {
+    const question = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+
+    question.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+
+        // Tutup semua FAQ
+        faqItems.forEach((faq) => {
+            faq.classList.remove("open");
+            faq.querySelector(".faq-answer").style.maxHeight = null;
+        });
+
+        // Buka FAQ yang dipilih
+        if (!isOpen) {
+            item.classList.add("open");
+            answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+    });
+});
+  
+// BACK TO TOP FUNCTION
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        backToTop.classList.add("show");
+    } else {
+        backToTop.classList.remove("show");
+    }
+});
+
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+  
+// SCROLL PROGRESS BAR
+const scrollProgress = document.getElementById("scrollProgress");
+
+window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress =
+        scrollHeight > 0
+            ? (scrollTop / scrollHeight) * 100
+            : 0;
+
+    scrollProgress.style.width = progress + "%";
+});
+
+// DARK / LIGHT MODE TOGGLE
+const themeToggle = document.getElementById("themeToggle");
+
+// Baca tema yang pernah dipilih
+const savedTheme = localStorage.getItem("devnova-theme");
+
+// Tetapkan tema awal
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    themeToggle.textContent = "🌙 Dark Mode";
+} else {
+    document.body.classList.remove("light-mode");
+    themeToggle.textContent = "☀️ Light Mode";
+}
+
+// Tukar tema apabila butang ditekan
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+
+    const isLight =
+        document.body.classList.contains("light-mode");
+
+    if (isLight) {
+        themeToggle.textContent = "🌙 Dark Mode";
+        localStorage.setItem("devnova-theme", "light");
+    } else {
+        themeToggle.textContent = "☀️ Light Mode";
+        localStorage.setItem("devnova-theme", "dark");
+    }
+});
+  // DEVNOVA LOADING SCREEN
+
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+
+    setTimeout(() => {
+        loader.classList.add("hide");
+    }, 1000);
+});
+// DEVNOVA NAV CLICK ANIMATION
+
+document.querySelectorAll("#menu a").forEach(link => {
+    link.addEventListener("click", () => {
+        link.classList.remove("nav-clicked");
+
+        void link.offsetWidth;
+
+        link.classList.add("nav-clicked");
+    });
+
+    link.addEventListener("animationend", () => {
+        link.classList.remove("nav-clicked");
+    });
+});
+  // DEVNOVA - SERVICES CARD REVEAL
+
+const serviceCards = document.querySelectorAll("#services .card");
+
+if ("IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("revealed");
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    serviceCards.forEach((card, index) => {
+        card.style.setProperty(
+            "--reveal-delay",
+            Math.min(index * 0.1, 0.4) + "s"
+        );
+        card.classList.add("reveal-ready");
+        cardObserver.observe(card);
+    });
+  }
+  
+</script>
+</body>
+</html>
